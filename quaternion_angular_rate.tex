@@ -1,0 +1,226 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{kotex}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{booktabs}
+
+\geometry{a4paper, margin=2.5cm}
+
+\title{\textbf{Nomenclature \& 수학적 표기법}}
+\author{}
+\date{November 2025}
+
+\begin{document}
+
+\maketitle
+
+\section{기본 표기 규칙}
+
+\subsection{스칼라, 벡터, 행렬}
+\begin{itemize}
+    \item \textbf{스칼라}: 굵지 않은 기호 ($a, A, \gamma, \Gamma$)
+    \item \textbf{벡터}: 굵은 소문자 ($\mathbf{a}, \boldsymbol{\gamma}$)
+    \item \textbf{행렬}: 굵은 대문자 ($\mathbf{A}, \boldsymbol{\Gamma}$)
+\end{itemize}
+
+\subsection{좌표계 및 프레임 표현}
+좌표계(프레임)는 필기체 대문자 $\mathcal{I}, \mathcal{A}, \mathcal{B}$ 등으로 표기한다.
+
+\textbf{표기 규칙:}
+\begin{itemize}
+    \item 프레임 $\mathcal{I}$에서 표현된 점 $P$의 위치 벡터: $\mathbf{r}_P^{\mathcal{I}}$
+    \item 프레임 $\mathcal{A}$에서 표현된, 프레임 $\mathcal{I}$에 대한 프레임 $\mathcal{A}$의 각속도: $\boldsymbol{\omega}_{\mathcal{A}/\mathcal{I}}^{\mathcal{A}}$
+\end{itemize}
+
+\subsection{회전 표현}
+프레임 $\mathcal{A}$에서 프레임 $\mathcal{I}$로의 회전:
+\begin{itemize}
+    \item 회전행렬: $\mathbf{R}_{\mathcal{A}}^{\mathcal{I}}$ (프레임 $\mathcal{A}$의 벡터를 프레임 $\mathcal{I}$로 변환)
+    \item 쿼터니언: $\mathbf{q}_{\mathcal{A}}^{\mathcal{I}}$
+\end{itemize}
+
+\section{벡터 외적 연산자}
+
+\subsection{반대칭 행렬 (Skew-Symmetric Matrix)}
+벡터 $\mathbf{a} = [a_1 \quad a_2 \quad a_3]^T$에 대한 반대칭 행렬:
+\begin{equation}
+[\mathbf{a}]_{\times} = \begin{bmatrix} 0 & -a_3 & a_2 \\ a_3 & 0 & -a_1 \\ -a_2 & a_1 & 0 \end{bmatrix}
+\end{equation}
+
+이 행렬은 외적 연산을 행렬 곱셈으로 표현: $\mathbf{a} \times \mathbf{b} = [\mathbf{a}]_{\times}\mathbf{b}$
+
+\subsection{주요 성질}
+\begin{enumerate}
+    \item 반대칭성: $[\mathbf{a}]_{\times}^T = -[\mathbf{a}]_{\times}$
+    \item 대각합: $\text{tr}([\mathbf{a}]_{\times}) = 0$
+    \item 쌍대성: $[\mathbf{a}]_{\times}\mathbf{b} = -[\mathbf{b}]_{\times}\mathbf{a}$
+    \item 벡터 삼중곱: $\mathbf{a} \times (\mathbf{b} \times \mathbf{c}) = [\mathbf{a}]_{\times}[\mathbf{b}]_{\times}\mathbf{c}$
+\end{enumerate}
+
+\subsection{회전 동역학에서의 응용}
+회전행렬의 시간 미분:
+\begin{equation}
+\dot{\mathbf{R}}_{\mathcal{A}}^{\mathcal{I}} = 
+\begin{cases}
+\mathbf{R}_{\mathcal{A}}^{\mathcal{I}}[\boldsymbol{\omega}_{\mathcal{A}/\mathcal{I}}^{\mathcal{A}}]_{\times} & \text{(각속도를 $\mathcal{A}$ 프레임에서 표현 - Local)} \\
+[\boldsymbol{\omega}_{\mathcal{A}/\mathcal{I}}^{\mathcal{I}}]_{\times}\mathbf{R}_{\mathcal{A}}^{\mathcal{I}} & \text{(각속도를 $\mathcal{I}$ 프레임에서 표현 - Global)}
+\end{cases}
+\end{equation}
+
+body frame을 기준으로 자세(회전)를 표현 했을때는 $\dot{\mathbf{R}}_{\mathcal{B}}^{\mathcal{I}} = \mathbf{R}_{\mathcal{B}}^{\mathcal{I}}[\boldsymbol{\omega}_{\mathcal{B}/\mathcal{I}}^{\mathcal{B}}]_{\times}$의 형태가 일반적이다.
+
+\section{쿼터니언 표현}
+
+\subsection{기본 정의와 Hamilton Convention}
+본 프로젝트에서는 \textbf{Hamiltonian convention (Scalar-first)}을 사용한다:
+\begin{equation}
+\mathbf{q} = [q_w \quad \mathbf{q}_v^T]^T = [q_w \quad q_x \quad q_y \quad q_z]^T, \quad \|\mathbf{q}\| = 1
+\end{equation}
+여기서 $q_w$는 스칼라 부분, $\mathbf{q}_v = [q_x \quad q_y \quad q_z]^T$는 벡터 부분이다.
+
+\vspace{1em}
+
+\textbf{중요:} Hamilton convention에서 쿼터니언 $\mathbf{q}_{\mathcal{A}}^{\mathcal{I}}$의 아래첨자는 항상 local frame(회전 전 프레임)을 나타내고, 위첨자는 global frame(회전 후 프레임)을 나타낸다. 즉, $\mathbf{q}_{\mathcal{A}}^{\mathcal{I}}$는 프레임 $\mathcal{A}$에서 프레임 $\mathcal{I}$로의 회전을 표현한다.
+
+\subsection{기본 연산}
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{연산} & \textbf{표현} \\
+\midrule
+켤레 (Conjugate) & $\mathbf{q}^* = [q_w \quad -\mathbf{q}_v^T]^T$ \\
+역원 (Inverse) & $\mathbf{q}^{-1} = \frac{\mathbf{q}^*}{\|\mathbf{q}\|^2} = \mathbf{q}^*$ (단위 쿼터니언) \\
+쿼터니언 곱셈 & $\mathbf{q}_{\mathcal{A}}^{\mathcal{I}} = \mathbf{q}_{\mathcal{B}}^{\mathcal{I}} \otimes \mathbf{q}_{\mathcal{A}}^{\mathcal{B}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{쿼터니언 곱셈}
+두 쿼터니언의 곱셈:
+\begin{equation}
+\mathbf{p} = \mathbf{q}_1 \otimes \mathbf{q}_2 = [\mathbf{q}_1]_L \mathbf{q}_2 = [\mathbf{q}_2]_R \mathbf{q}_1
+\end{equation}
+
+임의의 쿼터니언 $\mathbf{q} = [q_w \quad \mathbf{q}_v^T]^T$에 대해 좌곱 및 우곱 행렬:
+\begin{equation}
+\boldsymbol{\Gamma}(\mathbf{q}) = [\mathbf{q}]_L = \begin{bmatrix} 
+q_w & -\mathbf{q}_v^T \\
+\mathbf{q}_v & q_w\mathbf{I}_3 + [\mathbf{q}_v]_{\times}
+\end{bmatrix}, \quad
+\boldsymbol{\Omega}(\mathbf{q}) = [\mathbf{q}]_R = \begin{bmatrix}
+q_w & -\mathbf{q}_v^T \\
+\mathbf{q}_v & q_w\mathbf{I}_3 - [\mathbf{q}_v]_{\times}
+\end{bmatrix}
+\end{equation}
+
+\subsection{보조 행렬}
+\begin{equation}
+\boldsymbol{\Xi}(\mathbf{q}) = \begin{bmatrix}
+-\mathbf{q}_v^T \\
+q_w\mathbf{I}_3 + [\mathbf{q}_v]_{\times}
+\end{bmatrix}, \quad
+\boldsymbol{\Psi}(\mathbf{q}) = \begin{bmatrix}
+-\mathbf{q}_v^T \\
+q_w\mathbf{I}_3 - [\mathbf{q}_v]_{\times}
+\end{bmatrix}
+\end{equation}
+
+$\boldsymbol{\Xi}(\mathbf{q})$와 $\boldsymbol{\Psi}(\mathbf{q})$는 각각 $[\mathbf{q}]_L$, $[\mathbf{q}]_R$의 하부 $3 \times 4$ 블록에 해당한다.
+
+\subsection{변환 공식}
+쿼터니언에서 회전행렬로의 변환:
+\begin{equation}
+\mathbf{R} = \boldsymbol{\Psi}(\mathbf{q})^T\boldsymbol{\Xi}(\mathbf{q})
+\end{equation}
+
+특히, 순수 쿼터니언(pure quaternion) $\mathbf{p} = [0 \quad \boldsymbol{\omega}^T]^T$의 경우:
+\begin{equation}
+\boldsymbol{\Gamma}(\boldsymbol{\omega}) = \begin{bmatrix} 
+0 & -\boldsymbol{\omega}^T \\
+\boldsymbol{\omega} & [\boldsymbol{\omega}]_{\times}
+\end{bmatrix}, \quad
+\boldsymbol{\Omega}(\boldsymbol{\omega}) = \begin{bmatrix}
+0 & -\boldsymbol{\omega}^T \\
+\boldsymbol{\omega} & -[\boldsymbol{\omega}]_{\times}
+\end{bmatrix}
+\end{equation}
+
+\section{쿼터니언 동역학}
+
+\subsection{단일 프레임의 미분}
+프레임 $\mathcal{A}$의 관성좌표계 $\mathcal{I}$에 대한 쿼터니언 시간 미분:
+\begin{equation}
+\dot{\mathbf{q}}_{\mathcal{A}}^{\mathcal{I}} = \frac{1}{2}\mathbf{q}_{\mathcal{A}}^{\mathcal{I}}\otimes\begin{bmatrix} 0 \\ \boldsymbol{\omega}_{\mathcal{A}/\mathcal{I}}^{\mathcal{A}} \end{bmatrix}
+= \frac{1}{2}\boldsymbol{\Omega}(\boldsymbol{\omega}_{\mathcal{A}/\mathcal{I}}^{\mathcal{A}})\mathbf{q}_{\mathcal{A}}^{\mathcal{I}}= \frac{1}{2}\boldsymbol{\Gamma}(\mathbf{q}_{\mathcal{A}}^{\mathcal{I}})\begin{bmatrix} 0 \\ \boldsymbol{\omega}_{\mathcal{A}/\mathcal{I}}^{\mathcal{A}} \end{bmatrix}
+\end{equation}
+
+여기서 각속도는 local frame $\mathcal{A}$에서 표현된 $\boldsymbol{\omega}_{\mathcal{A}/\mathcal{I}}^{\mathcal{A}}$을 사용한다.
+
+\subsection{상대 쿼터니언의 동역학}
+
+\subsubsection{상대 쿼터니언의 정의}
+두 프레임 $\mathcal{A}$와 $\mathcal{B}$ 사이의 상대 자세:
+\begin{equation}
+\mathbf{q}_{\mathcal{B}}^{\mathcal{I}} = \mathbf{q}_{\mathcal{A}}^{\mathcal{I}} \otimes \mathbf{q}_{\mathcal{B}}^{\mathcal{A}}
+\end{equation}
+
+\begin{equation}
+\mathbf{q}_{\mathcal{B}}^{\mathcal{A}} = (\mathbf{q}_{\mathcal{A}}^{\mathcal{I}})^{-1}  \otimes \mathbf{q}_{\mathcal{B}}^{\mathcal{I}}
+\end{equation}
+
+\subsubsection{일반적인 상대 쿼터니언 미분}
+\begin{equation}
+\dot{\mathbf{q}}_{\mathcal{B}}^{\mathcal{A}} = \frac{1}{2}\mathbf{q}_{\mathcal{B}}^{\mathcal{A}}\otimes\begin{bmatrix} 0 \\ \boldsymbol{\omega}_{\mathcal{B}/\mathcal{A}}^{\mathcal{A}} \end{bmatrix}
+= \frac{1}{2}\boldsymbol{\Omega}(\boldsymbol{\omega}_{\mathcal{B}/\mathcal{A}}^{\mathcal{A}})\mathbf{q}_{\mathcal{B}}^{\mathcal{A}}
+\end{equation}
+
+\subsubsection{협조 케이스의 상대 쿼터니언 미분}
+두 프레임의 절대 각속도가 모두 알려진 경우:
+\begin{equation}
+\dot{\mathbf{q}}_{\mathcal{B}}^{\mathcal{A}} = \frac{1}{2}\boldsymbol{\Theta}(\boldsymbol{\omega}_{\mathcal{A}/\mathcal{I}}^{\mathcal{A}}, \boldsymbol{\omega}_{\mathcal{B}/\mathcal{I}}^{\mathcal{B}})\mathbf{q}_{\mathcal{B}}^{\mathcal{A}}
+\end{equation}
+
+여기서:
+\begin{equation}
+\boldsymbol{\Theta}(\boldsymbol{\omega}_{\mathcal{A}/\mathcal{I}}^{\mathcal{A}}, \boldsymbol{\omega}_{\mathcal{B}/\mathcal{I}}^{\mathcal{B}}) = \boldsymbol{\Omega}(\boldsymbol{\omega}_{\mathcal{B}/\mathcal{I}}^{\mathcal{B}}) - \boldsymbol{\Gamma}(\boldsymbol{\omega}_{\mathcal{A}/\mathcal{I}}^{\mathcal{A}})
+\end{equation}
+
+\subsection{각속도 추출}
+쿼터니언 미분으로부터 각속도를 추출:
+\begin{equation}
+\boldsymbol{\omega}_{\mathcal{A}/\mathcal{I}}^{\mathcal{A}} = 2\boldsymbol{\Xi}^T(\mathbf{q}_{\mathcal{A}}^{\mathcal{I}})\dot{\mathbf{q}}_{\mathcal{A}}^{\mathcal{I}}
+\end{equation}
+
+\section{쿼터니언 연속성 보장}
+
+쿼터니언 $\mathbf{q}$와 $-\mathbf{q}$는 동일한 회전을 나타낸다. 시계열 데이터에서 연속성을 보장하기 위해:
+\begin{equation}
+\text{if } \mathbf{q}_k^T\mathbf{q}_{k-1} < 0 \text{, then } \mathbf{q}_k \leftarrow -\mathbf{q}_k
+\end{equation}
+
+\section{프로젝트 명명 규칙}
+
+\subsection{각속도 명명 규칙}
+각속도를 다음과 같은 규칙으로 표기:
+\begin{center}
+\texttt{omega\_sXeY\_observZ}
+\end{center}
+
+여기서:
+\begin{itemize}
+    \item \texttt{sXeY}: Frame Y relative to Frame X (X에 대한 Y의 상대 각속도)
+    \item \texttt{observZ}: Observed/expressed in Frame Z (Z 프레임에서 표현)
+    \item 수학적 표기: \texttt{omega\_sXeY\_observZ} = $\boldsymbol{\omega}_{\mathcal{Y}/\mathcal{X}}^{\mathcal{Z}}$
+\end{itemize}
+
+예시:
+\begin{itemize}
+    \item \texttt{omega\_sIeB\_observB} = $\boldsymbol{\omega}_{\mathcal{B}/\mathcal{I}}^{\mathcal{B}}$ (프레임 B의 절대 각속도)
+    \item \texttt{omega\_sBeA\_observB} = $\boldsymbol{\omega}_{\mathcal{A}/\mathcal{B}}^{\mathcal{B}}$ (프레임 B에서 본 A의 상대 각속도)
+\end{itemize}
+
+\end{document}
